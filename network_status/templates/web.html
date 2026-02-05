@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dev Network Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>{ NETWORK Status }</h1>
+
+<div class="header">
+    Real-Time System Networking Monitor
+</div>
+
+<div class="container">
+    <div class="box">
+
+        <div class="stat">
+            <span class="label">[ SYSTEM_IP ]:</span>
+            <span class="value" id="ip">Loading...</span>
+        </div>
+
+        <div class="stat">
+            <span class="label">[ PING_MS ]:</span>
+            <span class="value" id="ping">Loading...</span>
+        </div>
+
+        <div class="stat">
+            <span class="label">[ ACTIVE_CONNECTIONS ]:</span>
+            <span class="value" id="connections">Loading...</span>
+        </div>
+
+        <div class="stat">
+            <span class="label">[ PACKET_LOSS ]:</span>
+            <span class="value" id="loss">Loading...</span>
+        </div>
+
+        <div class="refresh">
+            >> Auto Refreshing Every 3 Seconds <<
+        </div>
+
+    </div>
+</div>
+
+
+
+<script>
+function loadData(){
+    fetch('/stats')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("ip").innerText = data.ip;
+        document.getElementById("ping").innerText = data.ping;
+        document.getElementById("connections").innerText = data.connections;
+        document.getElementById("loss").innerText = data.packet_loss;
+    })
+}
+
+setInterval(loadData, 3000);
+loadData();
+</script>
+
+</body>
+</html>
